@@ -1,0 +1,73 @@
+// ============================================================
+// GLOBAL BASE STYLES
+// ============================================================
+// These are the ONLY global styles in the app.
+// They handle browser resets and base typography only.
+// ALL component-specific styles live in *.module.scss files.
+// ============================================================
+
+@use './variables' as *;
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+// ---- CSS RESET ----
+// Browsers apply their own default styles (margins, padding, etc.)
+// This resets everything to a clean baseline so we start with control.
+*,
+*::before,
+*::after {
+  box-sizing: border-box; // Padding/border is INCLUDED in element's width/height
+  margin: 0;
+  padding: 0;
+}
+
+// ---- ROOT ELEMENT ----
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-body;
+  background-color: $color-bg;
+  color: $color-text;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ---- THE ROOT DIV ----
+// This is the <div id="root"> in index.html
+// React mounts here — we just make sure it fills the whole screen
+#root {
+  min-height: 100vh;
+}
+
+// ---- BASE TYPOGRAPHY ----
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+a {
+  color: $color-primary-light;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ---- UTILITY CLASSES (minimal — prefer CSS modules) ----
+.sr-only {
+  // Screen-reader only: visible to screen readers but invisible on screen
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}

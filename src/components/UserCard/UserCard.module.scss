@@ -1,0 +1,154 @@
+@use '../../styles/variables' as *;
+
+.userCard {
+  @include card;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: $space-6;
+}
+
+// ---- LOGGED IN STATE ----
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: $radius-full;
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  @include flex-center;
+  font-family: $font-display;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  box-shadow: $shadow-glow;
+  flex-shrink: 0;
+}
+
+.info {
+  text-align: center;
+}
+
+.name {
+  font-family: $font-display;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: $color-text;
+  margin-bottom: $space-1;
+}
+
+.email {
+  font-size: 0.85rem;
+  color: $color-text-muted;
+  margin-bottom: $space-2;
+}
+
+.roleBadge {
+  display: inline-block;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: $font-mono;
+  text-transform: uppercase;
+
+  &.admin {
+    background: rgba($color-warning, 0.15);
+    color: $color-warning;
+    border: 1px solid rgba($color-warning, 0.3);
+  }
+
+  &.viewer {
+    background: rgba($color-info, 0.15);
+    color: $color-info;
+    border: 1px solid rgba($color-info, 0.3);
+  }
+}
+
+.logoutBtn {
+  width: 100%;
+  padding: $space-3;
+  background: rgba($color-danger, 0.1);
+  color: $color-danger;
+  border: 1px solid rgba($color-danger, 0.25);
+  border-radius: $radius-md;
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: rgba($color-danger, 0.2);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// ---- LOGGED OUT STATE ----
+.loginSection {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.loginInfo {
+  font-size: 0.85rem;
+  color: $color-text-muted;
+  margin-bottom: $space-2;
+}
+
+.userGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+}
+
+.userOption {
+  padding: $space-4;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+  text-align: left;
+
+  &:hover {
+    border-color: $color-primary;
+    background: rgba($color-primary, 0.05);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.optionName {
+  font-family: $font-display;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $color-text;
+  display: block;
+  margin-bottom: $space-1;
+}
+
+.optionRole {
+  font-size: 0.75rem;
+  font-family: $font-mono;
+  color: $color-text-dim;
+}

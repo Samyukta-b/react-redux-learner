@@ -1,0 +1,164 @@
+// ============================================================
+// COUNTER COMPONENT STYLES — CSS MODULE
+// ============================================================
+// File is named Counter.module.scss — the ".module" part is the KEY.
+// Vite sees ".module.scss" and automatically scopes all class names
+// to THIS file only. No other component can accidentally use these styles.
+//
+// In the component, you import it as:
+//   import styles from './Counter.module.scss'
+//   <div className={styles.counter}>   ← styles.counter becomes a unique string
+//
+// The generated class name in the browser looks like:
+//   "Counter_counter__xKf2a"  ← component name + class + hash = unique!
+// ============================================================
+
+@use '../../styles/variables' as *;
+
+.counter {
+  @include card; // This mixin from _variables.scss adds card styling
+  text-align: center;
+  max-width: 420px;
+  margin: 0 auto;
+
+  // ---- NESTED SCSS ----
+  // Nesting is one of SCSS's best features.
+  // .counter .title in CSS = &__title inside .counter in SCSS
+  // The & symbol represents the parent selector (.counter)
+}
+
+.title {
+  font-family: $font-display;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: $space-6;
+}
+
+.display {
+  margin: $space-8 0;
+}
+
+.value {
+  font-family: $font-mono;
+  font-size: 5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: $color-text;
+  display: block;
+  transition: color $transition-base;
+
+  // Conditional styling applied via JS className logic
+  &.positive {
+    color: $color-success;
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+  }
+
+  &.negative {
+    color: $color-danger;
+    text-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+  }
+}
+
+.stepLabel {
+  font-size: 0.85rem;
+  color: $color-text-dim;
+  margin-top: $space-2;
+}
+
+.controls {
+  display: flex;
+  gap: $space-3;
+  justify-content: center;
+  margin-bottom: $space-6;
+}
+
+.btn {
+  // Base button styles shared by all button variants
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+  padding: $space-3 $space-5;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.btnPrimary {
+  background: $color-primary;
+  color: white;
+
+  &:hover {
+    background: $color-primary-dark;
+    box-shadow: $shadow-glow;
+  }
+}
+
+.btnDanger {
+  background: rgba($color-danger, 0.15);
+  color: $color-danger;
+  border: 1px solid rgba($color-danger, 0.3);
+
+  &:hover {
+    background: rgba($color-danger, 0.25);
+  }
+}
+
+.btnSecondary {
+  background: $color-bg-input;
+  color: $color-text;
+  border: 1px solid $color-border;
+
+  &:hover {
+    background: lighten($color-bg-input, 5%);
+  }
+}
+
+.stepControl {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  justify-content: center;
+  padding-top: $space-4;
+  border-top: 1px solid $color-border;
+
+  label {
+    font-size: 0.85rem;
+    color: $color-text-muted;
+    font-weight: 500;
+  }
+}
+
+.stepInput {
+  width: 70px;
+  padding: $space-2 $space-3;
+  background: $color-bg-input;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  color: $color-text;
+  font-family: $font-mono;
+  font-size: 0.9rem;
+  text-align: center;
+
+  &:focus {
+    @include focus-ring;
+    outline-offset: 0;
+  }
+
+  // Remove browser's default number input spinners
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    opacity: 0.4;
+  }
+}

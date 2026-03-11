@@ -1,0 +1,116 @@
+// ============================================================
+// SCSS VARIABLES & DESIGN TOKENS
+// ============================================================
+//
+// WHAT IS SCSS?
+// SCSS is "Supercharged CSS". It adds features that regular CSS lacks:
+//   - Variables  (reuse colors/sizes across files)
+//   - Nesting    (write less repetitive selectors)
+//   - Partials   (split styles into multiple files, combine with @use)
+//   - Mixins     (reusable chunks of CSS with arguments)
+//   - Functions  (e.g., darken(), lighten())
+//
+// HOW TO AVOID GLOBAL CSS CONFLICTS:
+// In CSS, a rule like .button { ... } applies to EVERY .button on the page.
+// When you have 20 components, styles start "leaking" into each other.
+//
+// SOLUTION — CSS Modules (used in this app):
+// Every component file is named *.module.scss
+// Vite/React automatically renames classes to unique strings:
+//   .button → .Button_button__xK3f2
+// So your styles ONLY apply to that component. Zero conflicts!
+//
+// This file (_variables.scss) stores shared design tokens that
+// all module files can import with: @use '../styles/variables' as *;
+// ============================================================
+
+// ---- COLOR PALETTE ----
+$color-primary:     #4f46e5;  // Indigo — main brand color
+$color-primary-dark: #3730a3;
+$color-primary-light: #818cf8;
+
+$color-success:     #10b981;  // Green
+$color-danger:      #ef4444;  // Red
+$color-warning:     #f59e0b;  // Amber
+$color-info:        #3b82f6;  // Blue
+
+$color-bg:          #0f172a;  // Dark navy background
+$color-bg-card:     #1e293b;  // Slightly lighter card bg
+$color-bg-input:    #334155;  // Input background
+$color-border:      #334155;  // Border color
+
+$color-text:        #f1f5f9;  // Near-white text
+$color-text-muted:  #94a3b8;  // Muted/secondary text
+$color-text-dim:    #64748b;  // Dimmed text
+
+// ---- TYPOGRAPHY ----
+$font-display: 'Syne', sans-serif;    // Bold display font for headings
+$font-body:    'DM Sans', sans-serif; // Clean readable body font
+$font-mono:    'JetBrains Mono', monospace; // For code/numbers
+
+// ---- SPACING SCALE ----
+// Consistent spacing prevents random pixel values scattered everywhere
+$space-1: 0.25rem;  // 4px
+$space-2: 0.5rem;   // 8px
+$space-3: 0.75rem;  // 12px
+$space-4: 1rem;     // 16px
+$space-5: 1.25rem;  // 20px
+$space-6: 1.5rem;   // 24px
+$space-8: 2rem;     // 32px
+$space-10: 2.5rem;  // 40px
+$space-12: 3rem;    // 48px
+
+// ---- BORDER RADIUS ----
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+$radius-full: 9999px; // Fully rounded (pill shape)
+
+// ---- SHADOWS ----
+$shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+$shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+$shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+$shadow-glow: 0 0 24px rgba(79,70,229,0.35); // Purple glow
+
+// ---- TRANSITIONS ----
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 400ms ease;
+
+// ---- BREAKPOINTS ----
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// ---- MIXINS ----
+// Mixins are reusable blocks of CSS you can "include" anywhere
+
+// Responsive breakpoint helper
+@mixin responsive($bp) {
+  @media (min-width: $bp) {
+    @content; // @content = whatever CSS you put inside the mixin call
+  }
+}
+
+// Flex centering shortcut
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Card style
+@mixin card {
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $space-6;
+  box-shadow: $shadow-md;
+}
+
+// Focus ring for accessibility
+@mixin focus-ring {
+  outline: 2px solid $color-primary-light;
+  outline-offset: 2px;
+}
